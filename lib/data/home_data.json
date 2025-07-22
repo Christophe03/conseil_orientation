@@ -1,0 +1,41 @@
+{
+  "stories": [
+    {
+      "title": "Promo Université X",
+      "image": "https://via.placeholder.com/80",
+      "description": "Journée portes ouvertes !"
+    },
+    {
+      "title": "Centre Y",
+      "image": "https://via.placeholder.com/80",
+      "description": "Nouvelle formation disponible."
+    },
+    {
+      "title": "Université Z",
+      "image": "https://via.placeholder.com/80",
+      "description": "Bourses exceptionnelles."
+    }
+  ],
+  "domaines": [
+    {
+      "name": "Informatique",
+      "icon": "computer"
+    },
+    {
+      "name": "Santé",
+      "icon": "local_hospital"
+    },
+    {
+      "name": "Commerce",
+      "icon": "business_center"
+    },
+    {
+      "name": "Art",
+      "icon": "palette"
+    },
+    {
+      "name": "Droit",
+      "icon": "gavel"
+    }
+  ]
+} 

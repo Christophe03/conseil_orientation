@@ -1,0 +1,714 @@
+import 'package:flutter/material.dart';
+import 'dart:convert';
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:conseil_orientation/screens/establishment_screen.dart';
+import 'package:conseil_orientation/screens/advisor_screen.dart';
+import 'package:conseil_orientation/screens/scholarship_screen.dart';
+import 'package:conseil_orientation/screens/internship_screen.dart';
+import 'package:conseil_orientation/screens/eligibility_calculator_screen.dart';
+import 'package:conseil_orientation/screens/theme_screen.dart';
+import 'package:conseil_orientation/screens/language_screen.dart';
+import 'package:conseil_orientation/screens/about_screen.dart';
+import 'package:conseil_orientation/screens/simulator_screen.dart';
+import 'package:conseil_orientation/screens/recommendation_engine_screen.dart';
+import 'package:conseil_orientation/screens/blog_screen.dart';
+import 'package:conseil_orientation/screens/news_screen.dart';
+import 'package:conseil_orientation/screens/events_screen.dart';
+import 'package:conseil_orientation/screens/comparator_screen.dart';
+import 'package:conseil_orientation/screens/post_bac_guide_screen.dart';
+import 'package:conseil_orientation/screens/formation_detail_screen.dart';
+import 'package:conseil_orientation/screens/settings_screen.dart';
+import 'package:conseil_orientation/screens/profile_screen.dart';
+import 'package:conseil_orientation/screens/subdomains_screen.dart';
+import 'package:conseil_orientation/screens/news_detail_screen.dart';
+import 'package:conseil_orientation/screens/news_reels_screen.dart';
+import 'package:conseil_orientation/screens/notification_screen.dart';
+import 'package:conseil_orientation/screens/jobs_screen.dart';
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({Key? key}) : super(key: key);
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int _selectedIndex = 0;
+
+  Future<List<dynamic>> _loadDomaines() async {
+    final String data = await rootBundle.loadString('lib/data/domaines.json');
+    return json.decode(data);
+  }
+
+  IconData? _getIconFromString(String iconName) {
+    switch (iconName) {
+      case 'computer':
+        return Icons.computer;
+      case 'local_hospital':
+        return Icons.local_hospital;
+      case 'business_center':
+        return Icons.business_center;
+      case 'palette':
+        return Icons.palette;
+      case 'gavel':
+        return Icons.gavel;
+      case 'engineering':
+        return Icons.engineering;
+      case 'groups':
+        return Icons.groups;
+      case 'account_balance':
+        return Icons.account_balance;
+      case 'menu_book':
+        return Icons.menu_book;
+      case 'functions':
+        return Icons.functions;
+      case 'science':
+        return Icons.science;
+      case 'biotech':
+        return Icons.biotech;
+      case 'architecture':
+        return Icons.architecture;
+      case 'school':
+        return Icons.school;
+      case 'mic':
+        return Icons.mic;
+      case 'hotel':
+        return Icons.hotel;
+      case 'sports_soccer':
+        return Icons.sports_soccer;
+      case 'eco':
+        return Icons.eco;
+      case 'local_shipping':
+        return Icons.local_shipping;
+      case 'checkroom':
+        return Icons.checkroom;
+      case 'psychology':
+        return Icons.psychology;
+      case 'public':
+        return Icons.public;
+      case 'music_note':
+        return Icons.music_note;
+      default:
+        return Icons.help_outline;
+    }
+  }
+
+  Widget _buildHomeContent() {
+    // Simuler les actualités (mêmes données que dans news_screen.dart)
+    final List<Map<String, dynamic>> news = [
+      {
+        'id': 1,
+        'image':
+            'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80',
+        'titre': 'Journée portes ouvertes',
+        'etablissement': 'Université Alpha',
+        'date': '2024-06-10',
+        'contenu':
+            'Venez découvrir nos formations et nos locaux lors de la journée portes ouvertes !',
+        'likes': 12,
+        'commentaires': 3,
+        'posts': [
+          {
+            'image':
+                'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80',
+            'texte': 'Bienvenue à la journée portes ouvertes !',
+            'date': '2024-06-10',
+          },
+          {
+            'image':
+                'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80',
+            'texte': 'Présentation de la nouvelle bibliothèque.',
+            'date': '2024-06-10',
+          },
+        ],
+      },
+      {
+        'id': 2,
+        'image':
+            'https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80',
+        'titre': 'Forum des métiers',
+        'etablissement': 'Lycée Moderne',
+        'date': '2024-06-08',
+        'contenu':
+            'Rencontrez des professionnels et découvrez de nouveaux métiers.',
+        'likes': 7,
+        'commentaires': 1,
+        'posts': [
+          {
+            'image':
+                'https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80',
+            'texte': 'Forum des métiers : ouverture !',
+            'date': '2024-06-08',
+          },
+        ],
+      },
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 8.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Actualités',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+              ),
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => NewsReelsScreen(news: news),
+                    ),
+                  );
+                },
+                child: SizedBox(
+                  width: 80,
+                  child: Center(child: Text('Voir tout')),
+                ),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(
+          height: 130,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: news.length > 3 ? 3 : news.length,
+            separatorBuilder: (_, __) => SizedBox(width: 12),
+            itemBuilder: (context, index) {
+              final actu = news[index];
+              return GestureDetector(
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => NewsDetailScreen(news: actu),
+                    ),
+                  );
+                },
+                child: Container(
+                  width: 180,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black12,
+                        blurRadius: 4,
+                        offset: Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(16),
+                        ),
+                        child: Image.network(
+                          actu['image'],
+                          height: 70,
+                          width: 180,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        child: Text(
+                          actu['titre'],
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: Row(
+                          children: [
+                            Icon(Icons.favorite, size: 14, color: Colors.red),
+                            SizedBox(width: 2),
+                            Text(
+                              '${actu['likes']}',
+                              style: TextStyle(fontSize: 12),
+                            ),
+                            SizedBox(width: 8),
+                            Icon(Icons.comment, size: 14, color: Colors.blue),
+                            SizedBox(width: 2),
+                            Text(
+                              '${actu['commentaires']}',
+                              style: TextStyle(fontSize: 12),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+        Divider(height: 30),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+          child: Text(
+            'Domaines de formation',
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+          ),
+        ),
+        Expanded(
+          child: FutureBuilder<List<dynamic>>(
+            future: _loadDomaines(),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return Center(child: CircularProgressIndicator());
+              } else if (snapshot.hasError) {
+                return Center(child: Text('Erreur de chargement des domaines'));
+              } else {
+                final domaines = snapshot.data!;
+                return GridView.builder(
+                  padding: const EdgeInsets.all(12),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 16,
+                    crossAxisSpacing: 16,
+                    childAspectRatio: 1.2,
+                  ),
+                  itemCount: domaines.length,
+                  itemBuilder: (context, index) {
+                    final domaine = domaines[index];
+                    return GestureDetector(
+                      onTap: () {
+                        final subdomains = domaine['subdomains'] ?? [];
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => SubdomainsScreen(
+                              domaine: domaine['name'],
+                              subdomains: List<String>.from(subdomains),
+                            ),
+                          ),
+                        );
+                      },
+                      child: Card(
+                        elevation: 3,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              _getIconFromString(domaine['icon']),
+                              size: 38,
+                              color: Theme.of(context).primaryColor,
+                            ),
+                            SizedBox(height: 10),
+                            Text(
+                              domaine['name'],
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                );
+              }
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDomainesContent() {
+    return FutureBuilder<List<dynamic>>(
+      future: _loadDomaines(),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return Center(child: CircularProgressIndicator());
+        } else if (snapshot.hasError) {
+          return Center(child: Text('Erreur de chargement des domaines'));
+        } else {
+          final domaines = snapshot.data!;
+          return ListView.separated(
+            padding: const EdgeInsets.all(16),
+            itemCount: domaines.length,
+            separatorBuilder: (_, __) => Divider(),
+            itemBuilder: (context, index) {
+              final domaine = domaines[index];
+              return ListTile(
+                leading: Icon(
+                  _getIconFromString(domaine['icon']),
+                  color: Theme.of(context).primaryColor,
+                ),
+                title: Text(
+                  domaine['name'],
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
+                onTap: () {},
+              );
+            },
+          );
+        }
+      },
+    );
+  }
+
+  Widget _buildProfileContent() {
+    // Données simulées pour l'exemple
+    final Map<String, dynamic> user = {
+      'photo': 'https://randomuser.me/api/portraits/men/32.jpg',
+      'nom': 'Ahmed Benali',
+      'email': 'ahmed.benali@email.com',
+      'telephone': '+213 555 12 34 56',
+      'date_naissance': '1999-05-20',
+      'sexe': 'Homme',
+      'ville': 'Alger',
+      'niveau': 'Master 1',
+      'domaines': ['Informatique', 'Ingénierie'],
+    };
+    return Center(
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            CircleAvatar(
+              radius: 50,
+              backgroundImage: NetworkImage(user['photo']),
+            ),
+            SizedBox(height: 16),
+            Text(
+              user['nom'],
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 8),
+            Text(
+              user['email'],
+              style: TextStyle(fontSize: 16, color: Colors.grey[700]),
+            ),
+            SizedBox(height: 8),
+            ListTile(
+              leading: Icon(Icons.phone),
+              title: Text('Téléphone'),
+              subtitle: Text(user['telephone']),
+            ),
+            ListTile(
+              leading: Icon(Icons.cake),
+              title: Text('Date de naissance'),
+              subtitle: Text(user['date_naissance']),
+            ),
+            ListTile(
+              leading: Icon(Icons.person),
+              title: Text('Sexe'),
+              subtitle: Text(user['sexe']),
+            ),
+            ListTile(
+              leading: Icon(Icons.location_city),
+              title: Text('Ville'),
+              subtitle: Text(user['ville']),
+            ),
+            ListTile(
+              leading: Icon(Icons.school),
+              title: Text('Niveau d\'études'),
+              subtitle: Text(user['niveau']),
+            ),
+            ListTile(
+              leading: Icon(Icons.category),
+              title: Text('Domaines d\'intérêt'),
+              subtitle: Text((user['domaines'] as List).join(', ')),
+            ),
+            SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton.icon(
+                  icon: Icon(Icons.edit),
+                  label: Text('Modifier'),
+                  onPressed: () {
+                    // Ouvrir un formulaire d'édition
+                  },
+                ),
+                SizedBox(width: 12),
+                OutlinedButton.icon(
+                  icon: Icon(Icons.lock),
+                  label: Text('Changer le mot de passe'),
+                  onPressed: () {
+                    // Action changer mot de passe
+                  },
+                ),
+              ],
+            ),
+            SizedBox(height: 12),
+            TextButton.icon(
+              icon: Icon(Icons.logout, color: Colors.red),
+              label: Text('Déconnexion', style: TextStyle(color: Colors.red)),
+              onPressed: () {
+                // Action de déconnexion
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Widget> _pages = [
+      _buildHomeContent(),
+      EstablishmentScreen(),
+      AdvisorScreen(),
+      ScholarshipScreen(),
+      InternshipScreen(),
+      _buildDomainesContent(),
+    ];
+
+    return Scaffold(
+      appBar: AppBar(
+        leading: Builder(
+          builder: (context) => IconButton(
+            icon: Icon(Icons.menu),
+            onPressed: () => Scaffold.of(context).openDrawer(),
+          ),
+        ),
+        title: Text(
+          _selectedIndex == 0
+              ? 'Accueil'
+              : _selectedIndex == 1
+              ? 'Établissements'
+              : _selectedIndex == 2
+              ? 'Mon conseiller'
+              : _selectedIndex == 3
+              ? 'Bourses'
+              : _selectedIndex == 4
+              ? 'Stages'
+              : 'Domaines',
+        ),
+        centerTitle: true,
+        actions: [
+          if (_selectedIndex == 0) ...[
+            IconButton(
+              icon: Icon(Icons.notifications),
+              tooltip: 'Notifications',
+              onPressed: () {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => NotificationScreen()));
+              },
+            ),
+            IconButton(
+              icon: Icon(Icons.work_outline),
+              tooltip: 'Métiers & Débouchés',
+              onPressed: () {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => JobsScreen()));
+              },
+            ),
+          ],
+          IconButton(
+            icon: Icon(Icons.account_circle),
+            tooltip: 'Profil',
+            onPressed: () {
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (context) => ProfileScreen()));
+            },
+          ),
+        ],
+      ),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            DrawerHeader(
+              decoration: BoxDecoration(color: Theme.of(context).primaryColor),
+              child: Text(
+                'Menu',
+                style: TextStyle(color: Colors.white, fontSize: 24),
+              ),
+            ),
+            ListTile(
+              leading: Icon(Icons.calculate),
+              title: Text('Calcul d\'éligibilité bourse'),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => EligibilityCalculatorScreen(),
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.settings),
+              title: Text('Paramétrage'),
+              onTap: () {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => SettingsScreen()));
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.color_lens),
+              title: Text('Thème'),
+              onTap: () {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => ThemeScreen()));
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.language),
+              title: Text('Langues'),
+              onTap: () {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => LanguageScreen()));
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.info_outline),
+              title: Text('À propos'),
+              onTap: () {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => AboutScreen()));
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.school),
+              title: Text('Que faire après le BAC'),
+              onTap: () {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => PostBacGuideScreen()));
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.timeline),
+              title: Text('Simulateur de parcours'),
+              onTap: () {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => SimulatorScreen()));
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.recommend),
+              title: Text('Moteur de recommandation'),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => RecommendationEngineScreen(),
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.article),
+              title: Text('Blog éducatif'),
+              onTap: () {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => BlogScreen()));
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.newspaper),
+              title: Text('Actualités scolaires et universitaires'),
+              onTap: () {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => NewsScreen()));
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.event),
+              title: Text('Évènements à venir'),
+              onTap: () {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => EventsScreen()));
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.compare),
+              title: Text('Comparateur d’établissements'),
+              onTap: () {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => ComparatorScreen()));
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.menu_book),
+              title: Text('Fiches de formations'),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => FormationDetailScreen()),
+                );
+              },
+            ),
+            Divider(),
+            ListTile(
+              leading: Icon(Icons.logout),
+              title: Text('Déconnexion'),
+              onTap: () {
+                // Action de déconnexion à implémenter
+                Navigator.of(context).pop();
+              },
+            ),
+            ListTile(
+              title: Text(
+                'Version 1.0.0',
+                style: TextStyle(color: Colors.grey),
+              ),
+            ),
+          ],
+        ),
+      ),
+      body: _pages[_selectedIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _selectedIndex,
+        onTap: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+        selectedItemColor: Theme.of(context).primaryColor,
+        type: BottomNavigationBarType.fixed,
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Accueil'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.apartment),
+            label: 'Établissements',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_pin),
+            label: 'Conseiller',
+          ),
+          BottomNavigationBarItem(icon: Icon(Icons.school), label: 'Bourses'),
+          BottomNavigationBarItem(icon: Icon(Icons.work), label: 'Stages'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.category),
+            label: 'Domaines',
+          ),
+        ],
+      ),
+    );
+  }
+}
