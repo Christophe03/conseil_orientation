@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/custom_app_bar.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({Key? key}) : super(key: key);
@@ -18,7 +19,10 @@ class ProfileScreen extends StatelessWidget {
       'domaines': ['Informatique', 'Ingénierie'],
     };
     return Scaffold(
-      appBar: AppBar(title: Text('Profil utilisateur'), centerTitle: true),
+      appBar: CustomAppBar(
+        title: 'Profil utilisateur',
+        showLogo: false, // N'affiche pas le logo, uniquement le titre
+      ),
       body: Center(
         child: SingleChildScrollView(
           child: Column(

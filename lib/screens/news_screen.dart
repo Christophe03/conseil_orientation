@@ -1,113 +1,136 @@
 import 'package:flutter/material.dart';
-import 'news_detail_screen.dart';
+import 'dart:convert';
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:conseil_orientation/screens/post_detail_screen.dart';
 
-class NewsScreen extends StatelessWidget {
-  NewsScreen({Key? key}) : super(key: key);
+class NewsScreen extends StatefulWidget {
+  const NewsScreen({Key? key}) : super(key: key);
 
-  final List<Map<String, dynamic>> news = [
-    {
-      'id': 1,
-      'image':
-          'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80',
-      'titre': 'Journée portes ouvertes',
-      'etablissement': 'Université Alpha',
-      'date': '2024-06-10',
-      'contenu':
-          'Venez découvrir nos formations et nos locaux lors de la journée portes ouvertes !',
-      'likes': 12,
-      'commentaires': 3,
-      'posts': [
-        {
-          'image':
-              'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80',
-          'texte': 'Bienvenue à la journée portes ouvertes !',
-          'date': '2024-06-10',
-        },
-        {
-          'image':
-              'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80',
-          'texte': 'Présentation de la nouvelle bibliothèque.',
-          'date': '2024-06-10',
-        },
-      ],
-    },
-    {
-      'id': 2,
-      'image':
-          'https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80',
-      'titre': 'Forum des métiers',
-      'etablissement': 'Lycée Moderne',
-      'date': '2024-06-08',
-      'contenu':
-          'Rencontrez des professionnels et découvrez de nouveaux métiers.',
-      'likes': 7,
-      'commentaires': 1,
-      'posts': [
-        {
-          'image':
-              'https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80',
-          'texte': 'Forum des métiers : ouverture !',
-          'date': '2024-06-08',
-        },
-      ],
-    },
-  ];
+  @override
+  State<NewsScreen> createState() => _NewsScreenState();
+}
+
+class _NewsScreenState extends State<NewsScreen> {
+  late Future<List<dynamic>> _postsFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _postsFuture = _loadPosts();
+  }
+
+  Future<List<dynamic>> _loadPosts() async {
+    final String data = await rootBundle.loadString('lib/data/home_data.json');
+    final Map<String, dynamic> jsonData = json.decode(data);
+    return jsonData['posts'] as List;
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Actualités')),
-      body: ListView.builder(
-        itemCount: news.length,
-        itemBuilder: (context, i) {
-          final actu = news[i];
-          return Card(
-            margin: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: ListTile(
-              leading: actu['image'] != null
-                  ? ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: Image.network(
-                        actu['image'],
-                        width: 56,
-                        height: 56,
-                        fit: BoxFit.cover,
+      body: FutureBuilder<List<dynamic>>(
+        future: _postsFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Center(child: CircularProgressIndicator());
+          } else if (snapshot.hasError) {
+            return Center(child: Text('Erreur de chargement des données'));
+          } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+            return Center(child: Text('Aucune actualité disponible'));
+          }
+          
+          final posts = snapshot.data!;
+          
+          return ListView.builder(
+            itemCount: posts.length,
+            itemBuilder: (context, i) {
+              final post = posts[i] as Map<String, dynamic>;
+              return Card(
+                margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                elevation: 2,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                child: InkWell(
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => PostDetailScreen(post: post),
                       ),
-                    )
-                  : null,
-              title: Text(actu['titre']),
-              subtitle: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Établissement : ${actu['etablissement']}'),
-                  Text('Date : ${actu['date']}'),
-                  Text(
-                    actu['contenu'],
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  Row(
+                    );
+                  },
+                  borderRadius: BorderRadius.circular(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.favorite, size: 16, color: Colors.red),
-                      SizedBox(width: 4),
-                      Text('${actu['likes']}'),
-                      SizedBox(width: 12),
-                      Icon(Icons.comment, size: 16, color: Colors.blue),
-                      SizedBox(width: 4),
-                      Text('${actu['commentaires']}'),
+                      if (post['image'] != null)
+                        ClipRRect(
+                          borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+                          child: Image.network(
+                            post['image'],
+                            height: 180,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                CircleAvatar(
+                                  radius: 20,
+                                  backgroundColor: Theme.of(context).primaryColor.withOpacity(0.2),
+                                  child: Icon(Icons.school, color: Theme.of(context).primaryColor),
+                                ),
+                                SizedBox(width: 12),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      post['author'] ?? '',
+                                      style: TextStyle(fontWeight: FontWeight.bold),
+                                    ),
+                                    Text(
+                                      post['date'] ?? '',
+                                      style: TextStyle(color: Colors.grey, fontSize: 12),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 12),
+                            Text(
+                              post['title'] ?? '',
+                              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                            ),
+                            SizedBox(height: 8),
+                            Text(
+                              post['content'] ?? '',
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            SizedBox(height: 12),
+                            Row(
+                              children: [
+                                Icon(Icons.favorite, size: 16, color: Colors.red),
+                                SizedBox(width: 4),
+                                Text('${post['likes'] ?? 0}'),
+                                SizedBox(width: 16),
+                                Icon(Icons.comment, size: 16, color: Colors.blue),
+                                SizedBox(width: 4),
+                                Text('${post['comments'] ?? 0}'),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
-                ],
-              ),
-              isThreeLine: true,
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => NewsDetailScreen(news: actu),
-                  ),
-                );
-              },
-            ),
+                ),
+              );
+            },
           );
         },
       ),

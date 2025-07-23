@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:conseil_orientation/widgets/adaptive_image.dart';
+import 'package:conseil_orientation/widgets/custom_app_bar.dart';
 import 'package:conseil_orientation/screens/establishment_screen.dart';
 import 'package:conseil_orientation/screens/advisor_screen.dart';
 import 'package:conseil_orientation/screens/scholarship_screen.dart';
@@ -23,6 +25,10 @@ import 'package:conseil_orientation/screens/subdomains_screen.dart';
 import 'package:conseil_orientation/screens/news_detail_screen.dart';
 import 'package:conseil_orientation/screens/news_reels_screen.dart';
 import 'package:conseil_orientation/screens/notification_screen.dart';
+import 'package:conseil_orientation/screens/theme_screen.dart';
+import 'package:conseil_orientation/screens/story_detail_screen.dart';
+import 'package:conseil_orientation/screens/stories_list_screen.dart';
+import 'package:conseil_orientation/screens/post_detail_screen.dart';
 import 'package:conseil_orientation/screens/jobs_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -37,6 +43,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<List<dynamic>> _loadDomaines() async {
     final String data = await rootBundle.loadString('lib/data/domaines.json');
+    return json.decode(data);
+  }
+  
+  Future<Map<String, dynamic>> _loadHomeData() async {
+    final String data = await rootBundle.loadString('lib/data/home_data.json');
     return json.decode(data);
   }
 
@@ -94,169 +105,272 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildHomeContent() {
-    // Simuler les actualités (mêmes données que dans news_screen.dart)
-    final List<Map<String, dynamic>> news = [
-      {
-        'id': 1,
-        'image':
-            'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80',
-        'titre': 'Journée portes ouvertes',
-        'etablissement': 'Université Alpha',
-        'date': '2024-06-10',
-        'contenu':
-            'Venez découvrir nos formations et nos locaux lors de la journée portes ouvertes !',
-        'likes': 12,
-        'commentaires': 3,
-        'posts': [
-          {
-            'image':
-                'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80',
-            'texte': 'Bienvenue à la journée portes ouvertes !',
-            'date': '2024-06-10',
-          },
-          {
-            'image':
-                'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80',
-            'texte': 'Présentation de la nouvelle bibliothèque.',
-            'date': '2024-06-10',
-          },
-        ],
-      },
-      {
-        'id': 2,
-        'image':
-            'https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80',
-        'titre': 'Forum des métiers',
-        'etablissement': 'Lycée Moderne',
-        'date': '2024-06-08',
-        'contenu':
-            'Rencontrez des professionnels et découvrez de nouveaux métiers.',
-        'likes': 7,
-        'commentaires': 1,
-        'posts': [
-          {
-            'image':
-                'https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80',
-            'texte': 'Forum des métiers : ouverture !',
-            'date': '2024-06-08',
-          },
-        ],
-      },
-    ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 8.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return FutureBuilder<Map<String, dynamic>>(
+      future: _loadHomeData(),
+      builder: (BuildContext context, AsyncSnapshot<Map<String, dynamic>> snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return Center(child: CircularProgressIndicator());
+        } else if (snapshot.hasError) {
+          return Center(child: Text('Erreur de chargement des données'));
+        } else if (!snapshot.hasData) {
+          return Center(child: Text('Aucune donnée disponible'));
+        }
+        
+        final homeData = snapshot.data!;
+        final stories = homeData['stories'] as List;
+        final posts = homeData['posts'] as List;
+        
+        return SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Actualités',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-              ),
-              TextButton(
-                onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => NewsReelsScreen(news: news),
+              // Section Stories (style Facebook/WhatsApp)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 16.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Stories',
+                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                     ),
-                  );
-                },
-                child: SizedBox(
-                  width: 80,
-                  child: Center(child: Text('Voir tout')),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => StoriesListScreen(
+                              stories: List<Map<String, dynamic>>.from(stories),
+                            ),
+                          ),
+                        );
+                      },
+                      child: Text('Voir plus'),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
-        ),
-        SizedBox(
-          height: 130,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: news.length > 3 ? 3 : news.length,
-            separatorBuilder: (_, __) => SizedBox(width: 12),
-            itemBuilder: (context, index) {
-              final actu = news[index];
-              return GestureDetector(
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => NewsDetailScreen(news: actu),
-                    ),
-                  );
-                },
-                child: Container(
-                  width: 180,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black12,
-                        blurRadius: 4,
-                        offset: Offset(0, 2),
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.vertical(
-                          top: Radius.circular(16),
-                        ),
-                        child: Image.network(
-                          actu['image'],
-                          height: 70,
-                          width: 180,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        child: Text(
-                          actu['titre'],
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14,
+              
+              // Liste horizontale des stories
+              SizedBox(
+                height: 180,
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  itemCount: stories.length,
+                  itemBuilder: (context, index) {
+                    final story = stories[index] as Map<String, dynamic>;
+                    return GestureDetector(
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => StoryDetailScreen(story: story),
                           ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        child: Row(
-                          children: [
-                            Icon(Icons.favorite, size: 14, color: Colors.red),
-                            SizedBox(width: 2),
-                            Text(
-                              '${actu['likes']}',
-                              style: TextStyle(fontSize: 12),
+                        );
+                      },
+                      child: Container(
+                        width: 110,
+                        margin: EdgeInsets.only(right: 12),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: Colors.grey.shade300),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.05),
+                              blurRadius: 4,
+                              offset: Offset(0, 2),
                             ),
-                            SizedBox(width: 8),
-                            Icon(Icons.comment, size: 14, color: Colors.blue),
-                            SizedBox(width: 2),
-                            Text(
-                              '${actu['commentaires']}',
-                              style: TextStyle(fontSize: 12),
+                          ],
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Image de la story
+                            ClipRRect(
+                              borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+                              child: AdaptiveImage(
+                                imageUrl: story['image'],
+                                height: 110,
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                                placeholder: Container(
+                                  color: Colors.grey[200],
+                                  child: Center(child: CircularProgressIndicator()),
+                                ),
+                                errorWidget: Container(
+                                  color: Colors.grey[200],
+                                  child: Icon(Icons.image_not_supported, size: 40, color: Colors.grey[400]),
+                                ),
+                              ),
+                            ),
+                            // Titre de la story
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    story['title'],
+                                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  SizedBox(height: 2),
+                                  Row(
+                                    children: [
+                                      Icon(Icons.favorite, size: 12, color: Colors.red),
+                                      SizedBox(width: 4),
+                                      Text(
+                                        '${story['likes']}',
+                                        style: TextStyle(fontSize: 10),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ),
                           ],
                         ),
                       ),
-                    ],
-                  ),
+                    );
+                  },
                 ),
-              );
-            },
+              ),
+              
+              Divider(height: 24),
+              
+              // Section Posts
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Actualités',
+                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => NewsScreen(),
+                          ),
+                        );
+                      },
+                      child: Text('Voir tout'),
+                    ),
+                  ],
+                ),
+              ),
+              
+              // Liste des posts
+              ListView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                itemCount: posts.length > 2 ? 2 : posts.length, // Limiter à 2 posts sur la page d'accueil
+                itemBuilder: (context, index) {
+                  final post = posts[index] as Map<String, dynamic>;
+                  return Card(
+                    margin: EdgeInsets.only(bottom: 16),
+                    elevation: 2,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    child: InkWell(
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => PostDetailScreen(post: post),
+                          ),
+                        );
+                      },
+                      borderRadius: BorderRadius.circular(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // En-tête du post
+                          Padding(
+                            padding: const EdgeInsets.all(12.0),
+                            child: Row(
+                              children: [
+                                CircleAvatar(
+                                  radius: 20,
+                                  backgroundColor: Theme.of(context).primaryColor.withOpacity(0.2),
+                                  child: Icon(Icons.school, color: Theme.of(context).primaryColor),
+                                ),
+                                SizedBox(width: 12),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      post['author'] ?? '',
+                                      style: TextStyle(fontWeight: FontWeight.bold),
+                                    ),
+                                    Text(
+                                      post['date'] ?? '',
+                                      style: TextStyle(color: Colors.grey, fontSize: 12),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          
+                          // Image du post
+                          if (post['image'] != null)
+                            Image.network(
+                              post['image'],
+                              height: 200,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
+                            ),
+                          
+                          // Contenu du post
+                          Padding(
+                            padding: const EdgeInsets.all(12.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  post['title'] ?? '',
+                                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                                ),
+                                SizedBox(height: 8),
+                                Text(
+                                  post['content'] ?? '',
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                SizedBox(height: 12),
+                                Row(
+                                  children: [
+                                    Icon(Icons.favorite, size: 16, color: Colors.red),
+                                    SizedBox(width: 4),
+                                    Text('${post['likes'] ?? 0}'),
+                                    SizedBox(width: 16),
+                                    Icon(Icons.comment, size: 16, color: Colors.blue),
+                                    SizedBox(width: 4),
+                                    Text('${post['comments'] ?? 0}'),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ],
           ),
-        ),
-        Divider(height: 30),
+        );
+      },
+    );
+  }
+  
+  Widget _buildDomainesGridContent() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8.0),
           child: Text(
@@ -333,7 +447,8 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildDomainesContent() {
+
+  Widget _buildDomainesListContent() {
     return FutureBuilder<List<dynamic>>(
       future: _loadDomaines(),
       builder: (context, snapshot) {
@@ -474,30 +589,19 @@ class _HomeScreenState extends State<HomeScreen> {
       AdvisorScreen(),
       ScholarshipScreen(),
       InternshipScreen(),
-      _buildDomainesContent(),
+      _buildDomainesGridContent(),
     ];
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CustomAppBar(
         leading: Builder(
           builder: (context) => IconButton(
             icon: Icon(Icons.menu),
             onPressed: () => Scaffold.of(context).openDrawer(),
           ),
         ),
-        title: Text(
-          _selectedIndex == 0
-              ? 'Accueil'
-              : _selectedIndex == 1
-              ? 'Établissements'
-              : _selectedIndex == 2
-              ? 'Mon conseiller'
-              : _selectedIndex == 3
-              ? 'Bourses'
-              : _selectedIndex == 4
-              ? 'Stages'
-              : 'Domaines',
-        ),
+        showTitle: false, // Affiche uniquement le logo sans titre
+        title: '',
         centerTitle: true,
         actions: [
           if (_selectedIndex == 0) ...[
@@ -514,9 +618,7 @@ class _HomeScreenState extends State<HomeScreen> {
               icon: Icon(Icons.work_outline),
               tooltip: 'Métiers & Débouchés',
               onPressed: () {
-                Navigator.of(
-                  context,
-                ).push(MaterialPageRoute(builder: (_) => JobsScreen()));
+                Navigator.of(context).push(MaterialPageRoute(builder: (_) => JobsScreen()));
               },
             ),
           ],
@@ -524,9 +626,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.account_circle),
             tooltip: 'Profil',
             onPressed: () {
-              Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (context) => ProfileScreen()));
+              Navigator.of(context).push(MaterialPageRoute(builder: (context) => ProfileScreen()));
             },
           ),
         ],
@@ -712,3 +812,4 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
+

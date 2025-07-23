@@ -1,19 +1,76 @@
 {
   "stories": [
     {
+      "id": 1,
       "title": "Promo Université X",
-      "image": "https://via.placeholder.com/80",
-      "description": "Journée portes ouvertes !"
+      "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
+      "description": "Journée portes ouvertes ! Venez découvrir nos formations et rencontrer nos enseignants.",
+      "date": "2024-06-15",
+      "likes": 24
     },
     {
+      "id": 2,
       "title": "Centre Y",
-      "image": "https://via.placeholder.com/80",
-      "description": "Nouvelle formation disponible."
+      "image": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80",
+      "description": "Nouvelle formation disponible en développement web. Inscriptions ouvertes jusqu'au 30 juin.",
+      "date": "2024-06-12",
+      "likes": 18
     },
     {
+      "id": 3,
       "title": "Université Z",
-      "image": "https://via.placeholder.com/80",
-      "description": "Bourses exceptionnelles."
+      "image": "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=800&q=80",
+      "description": "Bourses exceptionnelles pour les étudiants méritants. Dossiers à déposer avant le 20 juin.",
+      "date": "2024-06-10",
+      "likes": 32
+    },
+    {
+      "id": 4,
+      "title": "École d'ingénieurs",
+      "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
+      "description": "Concours d'entrée le 25 juin. Préparez-vous avec nos sessions de révision gratuites.",
+      "date": "2024-06-08",
+      "likes": 15
+    },
+    {
+      "id": 5,
+      "title": "Salon de l'étudiant",
+      "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80",
+      "description": "Grand salon de l'orientation le weekend prochain. Plus de 100 établissements présents.",
+      "date": "2024-06-05",
+      "likes": 41
+    }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "title": "Réforme du baccalauréat",
+      "image": "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=800&q=80",
+      "content": "Le ministère de l'Éducation annonce des changements importants pour le baccalauréat de l'année prochaine. Les épreuves seront réorganisées et de nouvelles options seront disponibles.",
+      "author": "Ministère de l'Éducation",
+      "date": "2024-06-14",
+      "likes": 56,
+      "comments": 23
+    },
+    {
+      "id": 2,
+      "title": "Nouvelles filières universitaires",
+      "image": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80",
+      "content": "Cinq nouvelles filières seront ouvertes à la rentrée prochaine dans les universités nationales, dont l'intelligence artificielle et le développement durable.",
+      "author": "Conseil National des Universités",
+      "date": "2024-06-11",
+      "likes": 78,
+      "comments": 34
+    },
+    {
+      "id": 3,
+      "title": "Bourses d'excellence",
+      "image": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80",
+      "content": "Le programme de bourses d'excellence pour les études à l'étranger est maintenant ouvert. 100 bourses seront attribuées cette année.",
+      "author": "Fondation pour l'Éducation",
+      "date": "2024-06-09",
+      "likes": 92,
+      "comments": 45
     }
   ],
   "domaines": [
@@ -38,4 +95,4 @@
       "icon": "gavel"
     }
   ]
-} 
+}

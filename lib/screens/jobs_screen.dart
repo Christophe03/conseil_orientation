@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:conseil_orientation/widgets/adaptive_image.dart';
 import 'job_formations_screen.dart';
 import 'job_detail_screen.dart';
 
@@ -39,34 +40,34 @@ class JobsScreen extends StatelessWidget {
       'icon': Icons.gavel,
       'description': 'Représente et conseille ses clients en justice.',
       'formations': ['Licence Droit', 'Master Droit', 'CAPA'],
+      'imageUrl': 'assets/images/avocat.jpg',
     },
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Métiers & Débouchés'), centerTitle: true),
+      appBar: AppBar(
+        title: Text('Métiers et Débouchés'),
+        centerTitle: true,
+      ),
       body: ListView.builder(
+        padding: EdgeInsets.all(16.0),
         itemCount: jobs.length,
-        itemBuilder: (context, i) {
-          final job = jobs[i];
+        itemBuilder: (context, index) {
+          final job = jobs[index];
           return Card(
-            margin: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: ListTile(
-              leading: Icon(
-                job['icon'],
-                size: 36,
-                color: Theme.of(context).primaryColor,
-              ),
-              title: Text(
-                job['nom'],
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-              subtitle: Text(job['description']),
+            margin: EdgeInsets.only(bottom: 16.0),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12.0),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
               onTap: () {
-                Navigator.of(context).push(
+                Navigator.push(
+                  context,
                   MaterialPageRoute(
-                    builder: (_) => JobDetailScreen(
+                    builder: (context) => JobDetailScreen(
                       nom: job['nom'],
                       description: job['description'],
                       formations: List<String>.from(job['formations']),
@@ -74,6 +75,74 @@ class JobsScreen extends StatelessWidget {
                   ),
                 );
               },
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // Image d'en-tête
+                  Container(
+                    height: 150,
+                    child: AdaptiveImage(
+                      imageUrl: job['imageUrl'] ?? 'assets/images/default_job.jpg',
+                      fit: BoxFit.cover,
+                      placeholder: Container(
+                        color: Colors.grey[200],
+                        child: Center(child: CircularProgressIndicator()),
+                      ),
+                      errorWidget: Container(
+                        color: Colors.grey[200],
+                        child: Icon(Icons.work_outline, size: 48, color: Colors.grey[400]),
+                      ),
+                    ),
+                  ),
+                  // Contenu de la carte
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(
+                              job['icon'],
+                              size: 24,
+                              color: Theme.of(context).primaryColor,
+                            ),
+                            SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                job['nom'],
+                                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 8),
+                        Text(
+                          job['description'],
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                        SizedBox(height: 12),
+                        ElevatedButton(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => JobFormationsScreen(
+                                  jobName: job['nom'],
+                                  formations: List<String>.from(job['formations']),
+                                ),
+                              ),
+                            );
+                          },
+                          child: Text('Voir les formations'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           );
         },

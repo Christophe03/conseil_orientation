@@ -1,0 +1,24 @@
+# Configuration pour flutter_native_splash
+flutter_native_splash:
+  # Couleur de fond du splash screen
+  color: "#FFFFFF"
+  
+  # Image à afficher au centre du splash screen
+  # Utiliser splash_screen.png qui a une dimension de 1563x1563
+  image: assets/images/splash_screen.png
+  
+  # Pour le mode sombre
+  color_dark: "#121212"
+  image_dark: assets/images/splash_screen_blanc.png
+  
+  # Plateforme cible
+  android: true
+  ios: true
+  web: false
+  
+  # Maintenir le splash screen jusqu'à ce que l'application soit chargée
+  android_12:
+    image: assets/images/splash_screen.png
+    icon_background_color: "#FFFFFF"
+    image_dark: assets/images/splash_screen_blanc.png
+    icon_background_color_dark: "#121212"

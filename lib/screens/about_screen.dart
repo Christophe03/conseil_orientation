@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:conseil_orientation/widgets/custom_app_bar.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({Key? key}) : super(key: key);
@@ -6,7 +7,7 @@ class AboutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('À propos'), centerTitle: true),
+      appBar: CustomAppBar(title: 'À propos'),
       body: Padding(
         padding: const EdgeInsets.all(20.0),
         child: ListView(
@@ -14,10 +15,10 @@ class AboutScreen extends StatelessWidget {
             Center(
               child: Column(
                 children: [
-                  Icon(
-                    Icons.info_outline,
-                    size: 60,
-                    color: Theme.of(context).primaryColor,
+                  Image.asset(
+                    'assets/logos/logo_about.png',
+                    height: 100,
+                    width: 100,
                   ),
                   SizedBox(height: 16),
                   Text(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'scholarship_detail_screen.dart';
+import '../widgets/custom_app_bar.dart';
 
 class ScholarshipScreen extends StatefulWidget {
   const ScholarshipScreen({Key? key}) : super(key: key);
@@ -83,7 +84,10 @@ class _ScholarshipScreenState extends State<ScholarshipScreen> {
     }).toList();
 
     return Scaffold(
-      appBar: AppBar(title: Text('Bourses d\'étude')),
+      appBar: CustomAppBar(
+        title: 'Bourses d\'étude',
+        showLogo: false, // N'affiche pas le logo, uniquement le titre
+      ),
       body: Column(
         children: [
           SingleChildScrollView(

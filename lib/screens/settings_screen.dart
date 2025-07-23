@@ -3,6 +3,7 @@ import 'profile_screen.dart';
 import 'language_screen.dart';
 import 'theme_screen.dart';
 import 'about_screen.dart';
+import '../widgets/custom_app_bar.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({Key? key}) : super(key: key);
@@ -18,7 +19,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Paramètres'), centerTitle: true),
+      appBar: CustomAppBar(
+        title: 'Paramètres',
+        showLogo: false, // N'affiche pas le logo, uniquement le titre
+      ),
       body: ListView(
         children: [
           ListTile(
