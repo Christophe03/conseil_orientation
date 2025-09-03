@@ -14,11 +14,14 @@ class _ThemeScreenState extends State<ThemeScreen> {
   late String selectedColor;
 
   final Map<String, Color> colorMap = {
+    'Bleu': Colors.blue, // Couleur par défaut en premier
     'Vert': Colors.green,
-    'Bleu': Colors.blue,
-    'Doré': Color(0xFFFFD700),
     'Vert foncé': Color(0xFF006400),
     'Bleu foncé': Color(0xFF003366),
+    'Violet': Colors.purple,
+    'Violet foncé': Color(0xFF4A148C),
+    'Rose': Colors.pink,
+    'Rose foncé': Color(0xFFC2185B),
   };
 
   @override
@@ -44,7 +47,14 @@ class _ThemeScreenState extends State<ThemeScreen> {
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
     return Scaffold(
-      appBar: AppBar(title: Text('Thème'), centerTitle: true),
+      appBar: AppBar(
+        title: Text(
+          'Thème',
+          style: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
+        ),
+        centerTitle: true,
+        backgroundColor: Theme.of(context).colorScheme.primary,
+      ),
       body: Padding(
         padding: const EdgeInsets.all(24.0),
         child: Column(
@@ -52,13 +62,22 @@ class _ThemeScreenState extends State<ThemeScreen> {
           children: [
             Text(
               'Mode d\'affichage :',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
             ),
             SizedBox(height: 16),
             RadioListTile<String>(
               value: 'Clair',
               groupValue: selectedMode,
-              title: Text('Clair'),
+              title: Text(
+                'Clair',
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
+              ),
               onChanged: (val) {
                 setState(() => selectedMode = val!);
                 themeProvider.setThemeMode(val!);
@@ -67,7 +86,12 @@ class _ThemeScreenState extends State<ThemeScreen> {
             RadioListTile<String>(
               value: 'Sombre',
               groupValue: selectedMode,
-              title: Text('Sombre'),
+              title: Text(
+                'Sombre',
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
+              ),
               onChanged: (val) {
                 setState(() => selectedMode = val!);
                 themeProvider.setThemeMode(val!);
@@ -76,7 +100,12 @@ class _ThemeScreenState extends State<ThemeScreen> {
             RadioListTile<String>(
               value: 'Système',
               groupValue: selectedMode,
-              title: Text('Système'),
+              title: Text(
+                'Système',
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
+              ),
               onChanged: (val) {
                 setState(() => selectedMode = val!);
                 themeProvider.setThemeMode(val!);
@@ -85,22 +114,32 @@ class _ThemeScreenState extends State<ThemeScreen> {
             SizedBox(height: 32),
             Text(
               'Couleur principale :',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
             ),
             SizedBox(height: 16),
             Wrap(
               spacing: 16,
+              runSpacing: 12,
               children: colorMap.entries
                   .map(
                     (entry) => ChoiceChip(
-                      label: Text(entry.key),
+                      label: Text(
+                        entry.key,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
+                      ),
                       selected: selectedColor == entry.key,
                       selectedColor: entry.value.withOpacity(0.8),
                       backgroundColor: entry.value.withOpacity(0.3),
                       labelStyle: TextStyle(
                         color: selectedColor == entry.key
                             ? Colors.white
-                            : Colors.black,
+                            : Theme.of(context).colorScheme.onSurface,
                         fontWeight: FontWeight.bold,
                       ),
                       onSelected: (_) {
@@ -117,7 +156,10 @@ class _ThemeScreenState extends State<ThemeScreen> {
                 children: [
                   Text(
                     'Mode sélectionné : $selectedMode',
-                    style: TextStyle(fontSize: 16),
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
                   ),
                   SizedBox(height: 8),
                   Row(
@@ -125,14 +167,23 @@ class _ThemeScreenState extends State<ThemeScreen> {
                     children: [
                       Text(
                         'Couleur principale : ',
-                        style: TextStyle(fontSize: 16),
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
                       ),
                       CircleAvatar(
                         backgroundColor: colorMap[selectedColor],
                         radius: 12,
                       ),
                       SizedBox(width: 8),
-                      Text(selectedColor, style: TextStyle(fontSize: 16)),
+                      Text(
+                        selectedColor,
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
+                      ),
                     ],
                   ),
                 ],

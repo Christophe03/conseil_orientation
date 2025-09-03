@@ -18,36 +18,39 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.bottom,
     this.leading,
     this.automaticallyImplyLeading = true,
-    this.showTitle = true, // Si false, affiche uniquement le logo (page d'accueil)
+    this.showTitle =
+        true, // Si false, affiche uniquement le logo (page d'accueil)
     this.showLogo = false, // Si false, n'affiche pas le logo (autres pages)
   }) : super(key: key);
-  
+
   final bool showLogo; // Nouveau paramètre pour contrôler l'affichage du logo
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: showTitle 
-          ? title != null 
-              ? showLogo
-                  ? Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Image.asset(
-                          'assets/logos/logo_appbar_blanc.png',
-                          height: AppConstants.appBarIconHeight,
-                          width: AppConstants.appBarIconWidth,
-                          fit: BoxFit.contain,
-                        ),
-                        SizedBox(width: AppConstants.appBarIconSpacing),
-                        Text(title!),
-                      ],
-                    )
-                  : Text(title!)
-              : null
+      title: showTitle
+          ? title != null
+                ? showLogo
+                      ? Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Image.asset(
+                              'assets/logos/logo_appbar_blanc.png',
+                              height: AppConstants.appBarIconHeight,
+                              width: AppConstants.appBarIconWidth,
+                              fit: BoxFit.contain,
+                            ),
+                            SizedBox(width: AppConstants.appBarIconSpacing),
+                            Text(title!),
+                          ],
+                        )
+                      : Text(title!)
+                : null
           : Image.asset(
               'assets/logos/logo_appbar_blanc.png',
-              height: kToolbarHeight * 0.8, // Taille plus grande pour la page d'accueil
+              height:
+                  kToolbarHeight *
+                  0.8, // Taille plus grande pour la page d'accueil
               fit: BoxFit.contain,
             ),
       centerTitle: centerTitle,
@@ -59,5 +62,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => Size.fromHeight(kToolbarHeight + (bottom?.preferredSize.height ?? 0.0));
+  Size get preferredSize =>
+      Size.fromHeight(kToolbarHeight + (bottom?.preferredSize.height ?? 0.0));
 }

@@ -1,0 +1,228 @@
+{
+  "synonymes": {
+    "bourse": [
+      "bourse",
+      "boursse",
+      "bours",
+      "aide financière",
+      "allocation",
+      "subvention",
+      "financement",
+      "aide",
+      "bénéfice",
+      "avantage"
+    ],
+    "université": [
+      "université",
+      "universite",
+      "univercité",
+      "univ",
+      "fac",
+      "faculté",
+      "ecole",
+      "institut",
+      "établissement",
+      "campus",
+      "établissement supérieur",
+      "école supérieure"
+    ],
+    "formation": [
+      "formation",
+      "filière",
+      "cursus",
+      "spécialité",
+      "parcours",
+      "étude",
+      "domaine",
+      "apprentissage",
+      "formation professionnelle",
+      "cours",
+      "enseignement"
+    ],
+    "demande": [
+      "demande",
+      "requête",
+      "sollicitation",
+      "inscription",
+      "candidature",
+      "postulation",
+      "soumission"
+    ],
+    "moyenne": [
+      "moyenne",
+      "note",
+      "point",
+      "score",
+      "résultat",
+      "évaluation",
+      "performance"
+    ],
+    "série": [
+      "série",
+      "serie",
+      "bac",
+      "baccalauréat",
+      "profil",
+      "option",
+      "spécialisation"
+    ],
+    "scolarité": [
+      "scolarité",
+      "scolarite",
+      "année",
+      "annee",
+      "durée",
+      "duree",
+      "période d'études"
+    ],
+    "genre": [
+      "genre",
+      "sexe",
+      "homme",
+      "femme",
+      "masculin",
+      "féminin",
+      "F",
+      "M",
+      "f",
+      "m"
+    ],
+    "orphelin": [
+      "orphelin",
+      "orpheline",
+      "décès",
+      "deces",
+      "parent défunt",
+      "perte parentale"
+    ],
+    "docteur": [
+      "docteur",
+      "médecin",
+      "medecin",
+      "doctor",
+      "médecine",
+      "medecine",
+      "praticien"
+    ],
+    "informatique": [
+      "informatique",
+      "computer",
+      "programmation",
+      "développement",
+      "developpement",
+      "technologie",
+      "digital",
+      "développeur",
+      "développeuse",
+      "programmeur",
+      "programmeuse",
+      "programmation"
+    ],
+    "droit": [
+      "droit",
+      "juridique",
+      "justice",
+      "législation",
+      "legislation",
+      "légal",
+      "avocat",
+      "avocate"
+    ],
+    "après": [
+      "après",
+      "apres",
+      "post",
+      "suite",
+      "ensuite",
+      "puis",
+      "plus tard"
+    ],
+    "comment": [
+      "comment",
+      "comment faire",
+      "procédure",
+      "procedure",
+      "étapes",
+      "etapes",
+      "méthode",
+      "façon"
+    ],
+    "quoi": [
+      "quoi",
+      "que",
+      "quel",
+      "quelle",
+      "quels",
+      "quelles",
+      "qu'est-ce que"
+    ],
+    "où": [
+      "où",
+      "ou",
+      "ou aller",
+      "adresse",
+      "lieu",
+      "endroit",
+      "place"
+    ],
+    "quand": [
+      "quand",
+      "date",
+      "délai",
+      "delai",
+      "période",
+      "periode",
+      "moment"
+    ],
+    "campus": [
+      "campus",
+      "campus mali",
+      "campusmali",
+      "plateforme",
+      "site web"
+    ],
+    "inscription": [
+      "inscription",
+      "préinscription",
+      "preinscription",
+      "inscription en ligne",
+      "enregistrement"
+    ],
+    "sama": [
+      "sama",
+      "sama money",
+      "compte sama",
+      "création compte",
+      "enrôlement"
+    ],
+    "cenou": [
+      "cenou",
+      "moncenou",
+      "centre national",
+      "organisme"
+    ]
+  },
+  "corrections": {
+    "boursse": "bourse",
+    "univercité": "université",
+    "universite": "université",
+    "medecin": "médecin",
+    "medecine": "médecine",
+    "developpement": "développement",
+    "legislation": "législation",
+    "apres": "après",
+    "etapes": "étapes",
+    "procedure": "procédure",
+    "delai": "délai",
+    "periode": "période",
+    "annee": "année",
+    "duree": "durée",
+    "serie": "série",
+    "scolarite": "scolarité",
+    "deces": "décès",
+    "preinscription": "préinscription",
+    "campusmali": "campus mali",
+    "samamoney": "sama money",
+    "moncenou": "mon cenou"
+  }
+} 

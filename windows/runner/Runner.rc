@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "conseil_orientation" "\0"
+            VALUE "CompanyName", "Conseil d'Orientation" "\0"
+            VALUE "FileDescription", "Conseil d'Orientation" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "conseil_orientation" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2025 com.example. All rights reserved." "\0"
-            VALUE "OriginalFilename", "conseil_orientation.exe" "\0"
-            VALUE "ProductName", "conseil_orientation" "\0"
+            VALUE "InternalName", "Conseil d'Orientation" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2025 Conseil d'Orientation. All rights reserved." "\0"
+            VALUE "OriginalFilename", "Conseil d'Orientation.exe" "\0"
+            VALUE "ProductName", "Conseil d'Orientation" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
